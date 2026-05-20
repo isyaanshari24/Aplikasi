@@ -114,11 +114,16 @@
 
   <script>
     function buildMessage() {
-      const guestName = document.getElementById('guestName').value.trim();
+      let guestName = document.getElementById('guestName').value.trim();
 
       if (!guestName) {
         alert('Isi nama tamu terlebih dahulu');
         return null;
+      }
+
+      // Jika tidak ada tanda & maka otomatis tambahkan & Partner
+      if (!guestName.includes('&')) {
+        guestName += ' & Partner';
       }
 
       const encodedName = encodeURIComponent(guestName);
